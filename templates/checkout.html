@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Оформлення замовлення — Skin Ritual{% endblock %}
+
+{% block content %}
+
+<section class="checkout-section">
+    <div class="container">
+
+        <h1 class="checkout-title">Оформлення замовлення</h1>
+
+        <div class="checkout-wrapper">
+
+            <div class="checkout-form-card">
+                <h2>Дані для доставки</h2>
+
+                <form method="POST" class="checkout-form">
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Прізвище</label>
+                            <input type="text"
+                                   name="last_name"
+                                   class="form-control"
+                                   value="{{ delivery_info.get('last_name', '') }}"
+                                   required>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Ім’я</label>
+                            <input type="text"
+                                   name="first_name"
+                                   class="form-control"
+                                   value="{{ delivery_info.get('first_name', '') }}"
+                                   required>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">По батькові</label>
+                            <input type="text"
+                                   name="middle_name"
+                                   class="form-control"
+                                   value="{{ delivery_info.get('middle_name', '') }}"
+                                   required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Номер телефону</label>
+                        <input type="tel"
+                               name="phone"
+                               class="form-control"
+                               placeholder="+380..."
+                               value="{{ delivery_info.get('phone', '') }}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Місто</label>
+                        <input type="text"
+                               name="city"
+                               class="form-control"
+                               placeholder="Наприклад, Запоріжжя"
+                               value="{{ delivery_info.get('city', '') }}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Служба доставки</label>
+                        <select name="delivery_service" class="form-control" required>
+                            <option value="">Оберіть службу доставки</option>
+
+                            <option value="Нова Пошта"
+                                {% if delivery_info.get('delivery_service') == 'Нова Пошта' %}selected{% endif %}>
+                                Нова Пошта
+                            </option>
+
+                            <option value="Укрпошта"
+                                {% if delivery_info.get('delivery_service') == 'Укрпошта' %}selected{% endif %}>
+                                Укрпошта
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Відділення</label>
+                        <input type="text"
+                               name="warehouse"
+                               class="form-control"
+                               placeholder="Наприклад, 15"
+                               value="{{ delivery_info.get('warehouse', '') }}"
+                               required>
+                    </div>
+
+                    <button type="submit" class="btn btn-main w-100">
+                        Підтвердити замовлення
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="checkout-summary">
+                <h2>Ваше замовлення</h2>
+
+                {% for item in products_in_cart %}
+                    <div class="checkout-product">
+                        <div>
+                            <p>{{ item.brand }}</p>
+                            <h3>{{ item.name }}</h3>
+                            <span>Кількість: {{ item.quantity }}</span>
+                        </div>
+
+                        <strong>{{ item.item_total }} грн</strong>
+                    </div>
+                {% endfor %}
+
+                <div class="checkout-total">
+                    <span>До сплати:</span>
+                    <strong>{{ total_price }} грн</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

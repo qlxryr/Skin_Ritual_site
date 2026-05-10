@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Адмін-панель — Skin Ritual{% endblock %}
+
+{% block content %}
+
+<section class="admin-section">
+    <div class="container">
+
+        <h1 class="admin-title">Адмін-панель</h1>
+        <p class="admin-subtitle">
+            Керування замовленнями та товарами інтернет-магазину Skin Ritual.
+        </p>
+
+        <div class="admin-block">
+            <h2>Замовлення</h2>
+
+            {% if orders %}
+
+                <div class="admin-orders">
+                    {% for order in orders %}
+                    <div class="admin-order-card">
+
+                        <div class="admin-order-top">
+                            <div>
+                                <h3>Замовлення</h3>
+
+                                {% if order.created_at %}
+                                    <p class="admin-order-date">
+                                        Дата оформлення: {{ order.created_at.strftime("%d.%m.%Y %H:%M") }}
+                                    </p>
+                                {% endif %}
+
+                                <p>
+                                    Клієнт:
+                                    <strong>
+                                        {{ order.customer.last_name }}
+                                        {{ order.customer.first_name }}
+                                        {{ order.customer.middle_name }}
+                                    </strong>
+                                </p>
+                            </div>
+
+                            <form method="POST" action="/admin/order_status/{{ order._id }}">
+                                <select name="status" class="admin-select">
+                                    <option value="Нове замовлення"
+                                        {% if order.status == "Нове замовлення" %}selected{% endif %}>
+                                        Нове замовлення
+                                    </option>
+
+                                    <option value="Збирається"
+                                        {% if order.status == "Збирається" %}selected{% endif %}>
+                                        Збирається
+                                    </option>
+
+                                    <option value="Відправлено"
+                                        {% if order.status == "Відправлено" %}selected{% endif %}>
+                                        Відправлено
+                                    </option>
+
+                                    <option value="Виконано"
+                                        {% if order.status == "Виконано" %}selected{% endif %}>
+                                        Виконано
+                                    </option>
+
+                                    <option value="Скасовано"
+                                        {% if order.status == "Скасовано" %}selected{% endif %}>
+                                        Скасовано
+                                    </option>
+                                </select>
+
+                                <button type="submit" class="btn btn-sm btn-main">
+                                    Зберегти
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="admin-customer-info">
+                            <p><strong>Телефон:</strong> {{ order.customer.phone }}</p>
+                            <p><strong>Місто:</strong> {{ order.customer.city }}</p>
+                            <p><strong>Доставка:</strong> {{ order.customer.delivery_service }}, відділення {{ order.customer.warehouse }}</p>
+                            <p><strong>Сума:</strong> {{ order.total_price }} грн</p>
+                        </div>
+
+                        <div class="admin-order-items">
+                            {% for item in order["items"] %}
+                                <div class="admin-order-item">
+                                    <span>{{ item.brand }} — {{ item.name }}</span>
+                                    <strong>{{ item.quantity }} шт. / {{ item.item_total }} грн</strong>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+                    {% endfor %}
+                </div>
+
+            {% else %}
+
+                <p class="admin-empty">Поки що замовлень немає.</p>
+
+            {% endif %}
+        </div>
+
+        <div class="admin-block">
+            <h2>Товари на складі</h2>
+
+            <div class="admin-products-table">
+                {% for product in products %}
+                <div class="admin-product-row">
+
+                    <div>
+                        <p class="admin-product-brand">{{ product.brand }}</p>
+                        <h3>{{ product.name }}</h3>
+
+                        {% if product.stock_quantity > 0 %}
+                            <span class="admin-stock-ok">У наявності</span>
+                        {% else %}
+                            <span class="admin-stock-no">Немає в наявності</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="admin-product-controls">
+                        <a href="/admin/product_minus/{{ product._id }}" class="quantity-btn">−</a>
+
+                        <form method="POST" action="/admin/product_quantity/{{ product._id }}" class="admin-quantity-form">
+                            <input type="number"
+                                   name="stock_quantity"
+                                   value="{{ product.stock_quantity }}"
+                                   min="0">
+                            <button type="submit" class="btn btn-sm btn-main">
+                                Оновити
+                            </button>
+                        </form>
+
+                        <a href="/admin/product_plus/{{ product._id }}" class="quantity-btn">+</a>
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

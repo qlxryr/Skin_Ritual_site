@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Замовлення оформлено — Skin Ritual{% endblock %}
+
+{% block content %}
+
+<section class="success-section">
+    <div class="container">
+
+        <div class="success-card">
+            <div class="success-icon">✓</div>
+
+            <h1>Замовлення оформлено!</h1>
+
+        <p>
+            Дякуємо за покупку в Skin Ritual. Ваше замовлення успішно створено.
+        </p>
+
+        <p class="order-delivery-note">
+            Ваше замовлення буде зібрано впродовж 3 діб. 
+            Очікуйте повідомлення про доставку.
+        </p>
+
+            <div class="success-info">
+                <div>
+                    <span>Статус:</span>
+                    <strong>{{ order.status }}</strong>
+                </div>
+
+                <div>
+                    <span>Сума замовлення:</span>
+                    <strong>{{ order.total_price }} грн</strong>
+                </div>
+            </div>
+
+            <a href="/catalog" class="btn btn-main">
+                Повернутися до каталогу
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Реєстрація — Skin Ritual{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="container">
+
+        <div class="auth-card">
+            <h1>Створити акаунт</h1>
+            <p>Зареєструйтеся, щоб додавати товари до кошика та оформлювати замовлення.</p>
+
+            {% if error %}
+                <div class="auth-error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" class="auth-form">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Ім’я</label>
+                    <input type="text" 
+                           class="form-control" 
+                           id="name" 
+                           name="name" 
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" 
+                           class="form-control" 
+                           id="email" 
+                           name="email" 
+                           required>
+                </div>
+
+                <div class="mb-4">
+                    <label for="password" class="form-label">Пароль</label>
+                    <input type="password" 
+                           class="form-control" 
+                           id="password" 
+                           name="password" 
+                           required>
+                </div>
+
+                <button type="submit" class="btn btn-main w-100">
+                    Зареєструватися
+                </button>
+            </form>
+
+            <p class="auth-bottom-text">
+                Вже маєте акаунт?
+                <a href="/login">Увійти</a>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

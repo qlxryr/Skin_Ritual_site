@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Кошик — Skin Ritual{% endblock %}
+
+{% block content %}
+
+<section class="cart-section">
+    <div class="container">
+
+        <h1 class="cart-title">Ваш кошик</h1>
+
+        {% if products_in_cart %}
+
+            <div class="cart-wrapper">
+
+                <div class="cart-items">
+                    {% for item in products_in_cart %}
+                    <div class="cart-item">
+
+ <div class="cart-item">
+
+    <div class="cart-product-left">
+        <div class="cart-product-image">
+            {% if item.image %}
+                <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.name }}">
+            {% else %}
+                <span>{{ item.brand }}</span>
+            {% endif %}
+        </div>
+
+        <div>
+            <p class="cart-brand">{{ item.brand }}</p>
+            <h3>{{ item.name }}</h3>
+
+            <div class="quantity-control">
+                <a href="/update_cart/{{ item.cart_item_id }}/minus" class="quantity-btn">−</a>
+
+                <span class="quantity-number">
+                    {{ item.quantity }}
+                </span>
+
+                <a href="/update_cart/{{ item.cart_item_id }}/plus" class="quantity-btn">+</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-price-block">
+        <p class="cart-price">{{ item.price }} грн</p>
+        <p class="cart-total">Разом: {{ item.item_total }} грн</p>
+    </div>
+
+</div>
+                    {% endfor %}
+                </div>
+
+                <div class="cart-summary">
+                    <h2>Підсумок</h2>
+
+                    <div class="summary-row">
+                        <span>Товари:</span>
+                        <span>{{ total_price }} грн</span>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>До сплати:</span>
+                        <span>{{ total_price }} грн</span>
+                    </div>
+
+                    <a href="/checkout" class="btn btn-main w-100">
+                        Оформити замовлення
+                    </a>
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-cart">
+                <h2>Кошик порожній</h2>
+                <p>Додайте товари з каталогу, щоб оформити замовлення.</p>
+                <a href="/catalog" class="btn btn-main">Перейти до каталогу</a>
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог — Skin Ritual{% endblock %}
+
+{% block content %}
+
+<section class="page-header catalog-header-decor">
+    <img src="{{ url_for('static', filename='images/decor/catalog-smear.png') }}"
+         alt=""
+         class="catalog-decor catalog-decor-left">
+
+    <img src="{{ url_for('static', filename='images/decor/catalog-drop.png') }}"
+         alt=""
+         class="catalog-decor catalog-decor-right">
+
+    <div class="container">
+        <h1>Каталог товарів</h1>
+        <p>Оберіть корейську косметику для свого щоденного догляду.</p>
+
+        <form method="GET" action="/catalog" class="catalog-search-form">
+            {% if selected_category %}
+                <input type="hidden" name="category" value="{{ selected_category }}">
+            {% endif %}
+
+            <input type="text"
+                   name="search"
+                   class="catalog-search-input"
+                   placeholder="Пошук за назвою, брендом або категорією..."
+                   value="{{ search_query or '' }}">
+
+            <button type="submit" class="btn btn-main catalog-search-btn">
+                Пошук
+            </button>
+
+            {% if search_query %}
+                <a href="/catalog{% if selected_category %}?category={{ selected_category }}{% endif %}" class="clear-search-link">
+                    Очистити
+                </a>
+            {% endif %}
+        </form>
+    </div>
+</section>
+
+<section class="catalog-section">
+    <div class="container">
+
+        <div class="category-filter">
+            <a href="/catalog" class="category-link">Усі товари</a>
+            <a href="/catalog?category=Крем" class="category-link">Креми</a>
+            <a href="/catalog?category=Сироватка" class="category-link">Сироватки</a>
+            <a href="/catalog?category=Тонер" class="category-link">Тонери</a>
+            <a href="/catalog?category=Маска" class="category-link">Маски</a>
+            <a href="/catalog?category=SPF" class="category-link">SPF</a>
+            <a href="/catalog?category=Очищення" class="category-link">Очищення</a>
+        </div>
+
+        {% if search_query %}
+            <p class="search-result-text">
+                Результати пошуку за запитом: <strong>{{ search_query }}</strong>
+            </p>
+        {% endif %}
+
+        {% if products %}
+            <div class="row g-4">
+                {% for product in products %}
+                <div class="col-md-4">
+                    <div class="product-card">
+
+                        <div class="product-image-box">
+                            {% if product.image %}
+                                <img src="{{ url_for('static', filename=product.image) }}" 
+                                     alt="{{ product.name }}">
+                            {% else %}
+                                <span>{{ product.category }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="product-info">
+                            <p class="product-brand">{{ product.brand }}</p>
+
+                            <h3>{{ product.name }}</h3>
+
+                            <p class="product-description">
+                                {{ product.description }}
+                            </p>
+
+                            {% if product.stock_quantity > 0 %}
+                                <p class="stock in-stock">
+                                    У наявності
+                                </p>
+                            {% else %}
+                                <p class="stock out-stock">
+                                    Немає в наявності
+                                </p>
+                            {% endif %}
+
+                            <div class="product-bottom">
+                                <span class="price">{{ product.price }} грн</span>
+
+                                {% if product.stock_quantity > 0 %}
+                                    <a href="/add_to_cart/{{ product._id }}" class="btn btn-sm btn-main">
+                                        До кошика
+                                    </a>
+                                {% else %}
+                                    <button class="btn btn-sm btn-secondary" disabled>
+                                        Недоступно
+                                    </button>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-search">
+                <h2>Товари не знайдено</h2>
+                <p>Спробуйте змінити запит або переглянути всі товари каталогу.</p>
+                <a href="/catalog" class="btn btn-main">Показати всі товари</a>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

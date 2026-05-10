@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Помилка замовлення — Skin Ritual{% endblock %}
+
+{% block content %}
+
+<section class="success-section">
+    <div class="container">
+
+        <div class="success-card">
+            <div class="error-icon">!</div>
+
+            <h1>Не вдалося оформити замовлення</h1>
+
+            <p>
+                {{ message }}
+            </p>
+
+            <a href="/cart" class="btn btn-main">
+                Повернутися до кошика
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

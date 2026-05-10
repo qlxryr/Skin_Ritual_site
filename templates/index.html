@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Головна — Skin Ritual{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-wrapper">
+
+            <div class="hero-left">
+                <p class="hero-small-text">Korean skincare store</p>
+                <h1 class="hero-title">Skin Ritual</h1>
+                <p class="hero-text">
+                    Інтернет-магазин корейської доглядової косметики для щоденного ритуалу краси.
+                    Креми, сироватки, тонери, маски та SPF-засоби зібрані в одному каталозі.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="/catalog" class="btn btn-main">Перейти до каталогу</a>
+                    <a href="/register" class="btn btn-outline-main">Створити акаунт</a>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <img src="{{ url_for('static', filename='images/hero/products.png') }}" 
+                     alt="Корейська косметика" 
+                     class="hero-products">
+
+                <img src="{{ url_for('static', filename='images/hero/face.png') }}" 
+                     alt="Догляд за шкірою" 
+                     class="hero-face">
+
+                <div class="hero-overlay-card">
+                    <h3>Твій догляд починається тут</h3>
+                    <p>
+                        Обери засоби для очищення, зволоження, сяяння шкіри та захисту від сонця.
+                    </p>
+
+                    <div class="hero-tags">
+                        <span>Сироватки</span>
+                        <span>Креми</span>
+                        <span>SPF</span>
+                        <span>Маски</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="bestsellers-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-small-text">Популярний догляд</p>
+            <h2 class="section-title">Бестселери Skin Ritual</h2>
+            <p class="section-description">
+                Засоби, які найчастіше обирають для щоденного догляду за шкірою.
+            </p>
+        </div>
+
+        {% if bestsellers %}
+
+        <div id="bestsellerCarousel" class="carousel slide" data-bs-ride="carousel">
+
+            <div class="carousel-inner">
+
+                {% for group in bestsellers|batch(3, none) %}
+                <div class="carousel-item {% if loop.first %}active{% endif %}">
+                    <div class="row g-4 justify-content-center">
+
+                        {% for product in group %}
+                            {% if product %}
+                            <div class="col-md-4">
+                                <div class="bestseller-card">
+
+                                    <div class="bestseller-image">
+                                {% if product.image %}
+                                <img src="{{ url_for('static', filename=product.image) }}" 
+                                alt="{{ product.name }}">
+                                {% else %}
+                                <span>{{ product.category }}</span>
+                                {% endif %}
+                                </div>
+
+                                    <div class="bestseller-info">
+                                        <p class="product-brand">{{ product.brand }}</p>
+
+                                        <h3>{{ product.name }}</h3>
+
+                                        <p class="product-description">
+                                            {{ product.description }}
+                                        </p>
+
+                                        {% if product.stock_quantity > 0 %}
+                                            <p class="stock in-stock">У наявності</p>
+                                        {% else %}
+                                            <p class="stock out-stock">Немає в наявності</p>
+                                        {% endif %}
+
+                                        <div class="product-bottom">
+                                            <span class="price">{{ product.price }} грн</span>
+
+                                            {% if product.stock_quantity > 0 %}
+                                                <a href="/add_to_cart/{{ product._id }}" class="btn btn-sm btn-main">
+                                                    До кошика
+                                                </a>
+                                            {% else %}
+                                                <button class="btn btn-sm btn-secondary" disabled>
+                                                    Недоступно
+                                                </button>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <button class="carousel-control-prev bestseller-control" type="button" data-bs-target="#bestsellerCarousel" data-bs-slide="prev">
+                <span>‹</span>
+            </button>
+
+            <button class="carousel-control-next bestseller-control" type="button" data-bs-target="#bestsellerCarousel" data-bs-slide="next">
+                <span>›</span>
+            </button>
+
+        </div>
+
+        {% else %}
+
+            <p class="text-center">Бестселери в процесі формування.</p>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}
